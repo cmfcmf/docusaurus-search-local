@@ -207,6 +207,11 @@ const SearchBar = () => {
       detachedMediaQuery: "",
       // preselect the first search result
       defaultActiveItemId: 0,
+      onReset({ setQuery, setIsOpen }) {
+        setQuery("");
+        // Keep the detached modal open after the clear button is clicked.
+        setIsOpen(true);
+      },
 
       translations: {
         clearButtonTitle: translate({
