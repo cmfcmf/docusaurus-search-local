@@ -4,6 +4,7 @@ export type DSLAPluginData = {
   contentBoost: number;
   tagsBoost: number;
   parentCategoriesBoost: number;
+  highlightSearchResults: boolean;
   maxSearchResults: number;
 };
 

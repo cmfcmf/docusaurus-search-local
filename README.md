@@ -86,6 +86,9 @@ The following options are available (defaults are shown below):
   // /404.html is never indexed
   indexPages: false,
 
+  // set to false to skip highlighting matching terms on the destination page
+  highlightSearchResults: true,
+
   // language of your documentation, see next section
   language: "en",
 
