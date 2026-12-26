@@ -119,6 +119,7 @@ const SearchBar = () => {
     tagsBoost,
     parentCategoriesBoost,
     indexDocSidebarParentCategories,
+    highlightSearchResults,
     maxSearchResults,
   } = usePluginData("@cmfcmf/docusaurus-search-local") as DSLAPluginData;
 
@@ -181,6 +182,20 @@ const SearchBar = () => {
       return;
     }
 
+    function navigateToResult(url: string, item: MyItem) {
+      if (!highlightSearchResults) {
+        history.push(url);
+        return;
+      }
+      history.push(url, {
+        cmfcmfhighlight: {
+          terms: item.terms,
+          isDocsOrBlog:
+            item.document.type === "docs" || item.document.type === "blog",
+        },
+      });
+    }
+
     autocompleteApi.current = autocomplete<MyItem>({
       container: autocompleteRef.current,
       placeholder,
@@ -194,13 +209,7 @@ const SearchBar = () => {
       // Use react-router for navigation
       navigator: {
         navigate({ item, itemUrl }) {
-          history.push(itemUrl, {
-            cmfcmfhighlight: {
-              terms: item.terms,
-              isDocsOrBlog:
-                item.document.type === "docs" || item.document.type === "blog",
-            },
-          });
+          navigateToResult(itemUrl, item);
         },
       },
       // always open a modal window
@@ -250,14 +259,7 @@ const SearchBar = () => {
                     className="aa-ItemLink"
                     onClick={(e) => {
                       e.preventDefault();
-                      history.push(url, {
-                        cmfcmfhighlight: {
-                          terms: item.terms,
-                          isDocsOrBlog:
-                            item.document.type === "docs" ||
-                            item.document.type === "blog",
-                        },
-                      });
+                      navigateToResult(url, item);
                     }}
                   >
                     <div className="aa-ItemContent">
@@ -382,11 +384,11 @@ const SearchBar = () => {
     });
 
     return () => autocompleteApi.current?.destroy();
-  }, [maxSearchResults]);
+  }, [highlightSearchResults, history, maxSearchResults]);
 
   return (
     <>
-      <HighlightSearchResults />
+      {highlightSearchResults && <HighlightSearchResults />}
       <div className="dsla-search-wrapper">
         <div
           className="dsla-search-field"

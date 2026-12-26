@@ -81,6 +81,7 @@ type MyOptions = {
   indexPages: boolean;
   language: string | string[];
   style?: "none";
+  highlightSearchResults: boolean;
   maxSearchResults: number;
   lunr: {
     tokenizerSeparator?: string;
@@ -138,6 +139,7 @@ const optionsSchema = Joi.object({
 
   style: Joi.string().valid("none"),
 
+  highlightSearchResults: Joi.boolean().default(true),
   maxSearchResults: Joi.number().integer().min(1).default(8),
 
   lunr: Joi.object({
@@ -163,6 +165,7 @@ export default function cmfcmfDocusaurusSearchLocal(
     indexPages,
     language,
     style,
+    highlightSearchResults,
     maxSearchResults,
     lunr: {
       tokenizerSeparator: lunrTokenizerSeparator,
@@ -299,6 +302,7 @@ export const tokenize = (input) => lunr.tokenizer(input)
         tagsBoost,
         parentCategoriesBoost,
         indexDocSidebarParentCategories,
+        highlightSearchResults,
         maxSearchResults,
       };
       setGlobalData(data);
